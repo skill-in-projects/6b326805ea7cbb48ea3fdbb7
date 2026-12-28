@@ -1,0 +1,10 @@
+{
+  "name": "Host Desk",
+  "brief": "Host Desk is a small tool for managers of vacation rental flats. It shows today's check-ins, lets the manager send a guest a message from a template, and marks a flat as cleaned. A Usage page is reserved for the product manager.",
+  "pages": [
+    {"name": "Today", "path": "/"},
+    {"name": "Messages", "path": "/#/messages"},
+    {"name": "Cleaning", "path": "/#/cleaning"},
+    {"name": "Usage", "path": "/#/usage"}
+  ]
+}

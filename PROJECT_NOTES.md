@@ -20,18 +20,20 @@ Usage page to see who uses guest messages and how often.
 - GET messages: the 20 most recent sent messages.
 - POST messages/open: open a guest message (creates a draft). Records "opened".
 - POST messages/{id}/template, /edit, /send, /leave: each records one action ("picked_template", "edited", "sent", "left_without_sending").
-- GET usage: rules, People, Uses and each manager's uses for the rule that is on.
+- GET usage: rules, People, Uses, each manager's uses, each account's messages and people, and the edited vs unedited sent rate for the rule that is on.
 - POST usage/rules/{id}/activate: switch the rule that counts as a use.
 
 ## Data
-- hd_flats, hd_stays, hd_messages (a message row is a draft until sent or left; status column).
-- hd_managers: six practice managers.
-- hd_events: one raw action each (manager, action name, time, message id, practice flag). No message text or guest names.
-- hd_usage_rules: four candidate rules; "Any action" is on until the user decides.
-- Practice events: 6 managers, marked as practice.
+- hd_flats, hd_stays, hd_messages (a message row is a draft until sent or left; status column; practice messages have status "practice").
+- hd_accounts: four practice accounts. hd_managers has an account_id: Seaside Rentals (5 managers), Old Town Stays, Lighthouse Co, Harbour Homes.
+- hd_events: one raw action each (manager, action name, time, message id, account id, template key, practice flag). No message text or guest names. The flat is not stored.
+- hd_usage_rules: four candidate rules. The user chose "Sent a message" as the use, so it is the rule that is on.
+- Practice events: 8 managers in 4 accounts, 13 practice messages, marked as practice.
 
 ## Decisions so far
 - First version of the app built from the agreed design.
-- Usage event logging is the skill path's step 1. Which actions count as a use is still open: the user will choose after looking at the numbers.
+- Usage event logging is the skill path's step 1. The user chose "Sent a message" as the use, counted once per message.
+- Step 2: adoption is counted per account, not per person. An account counts when at least 2 different messages match the rule. The user wants to compare the sent rate of edited messages with unedited ones.
+- Nothing is emailed yet, so "sent" means the manager pressed Send in the app.
 - Leaving without sending is recorded when the manager presses "Leave without sending". Closing the page in another way does not record it yet.
 - Messages are saved in the app only; nothing is emailed.

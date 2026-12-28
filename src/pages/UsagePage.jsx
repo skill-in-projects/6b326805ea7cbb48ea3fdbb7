@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { api } from '../api.js'
 import { useApi } from '../useApi.js'
+import ActiveAccounts from './ActiveAccounts.jsx'
 
 const ACTION_NAMES = {
   opened: 'opened',
@@ -134,6 +135,8 @@ export default function UsagePage() {
               {usage.data.uneditedMessages.messages > 0 && ` (${Math.round((usage.data.uneditedMessages.sent / usage.data.uneditedMessages.messages) * 100)}%)`}
             </p>
           </div>
+
+          <ActiveAccounts />
         </>
       )}
     </section>

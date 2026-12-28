@@ -22,6 +22,7 @@ Usage page to see who uses guest messages and how often.
 - POST messages/{id}/template, /edit, /send, /leave: each records one action ("picked_template", "edited", "sent", "left_without_sending").
 - GET usage: rules, People, Uses, each manager's uses, each account's messages and people, and the edited vs unedited sent rate for the rule that is on.
 - POST usage/rules/{id}/activate: switch the rule that counts as a use.
+- GET usage/active?days=7|14|28: active accounts in the window (2 different sent messages), the share, the split by account size and the accounts active before but not now.
 
 ## Data
 - hd_flats, hd_stays, hd_messages (a message row is a draft until sent or left; status column; practice messages have status "practice").
@@ -35,5 +36,6 @@ Usage page to see who uses guest messages and how often.
 - Usage event logging is the skill path's step 1. The user chose "Sent a message" as the use, counted once per message.
 - Step 2: adoption is counted per account, not per person. An account counts when at least 2 different messages match the rule. The user wants to compare the sent rate of edited messages with unedited ones.
 - Nothing is emailed yet, so "sent" means the manager pressed Send in the app.
+- Step 3: the Active accounts panel uses a window of 7, 14 or 28 days and an account active rule of 2 different sent messages. Practice data covers 8 weeks. The user has not yet decided what a person's events must look like to count as active.
 - Leaving without sending is recorded when the manager presses "Leave without sending". Closing the page in another way does not record it yet.
 - Messages are saved in the app only; nothing is emailed.
